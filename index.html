@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reset Digestiv 21 — cum funcționează (tur interactiv)</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800;900&display=swap');
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Plus Jakarta Sans',system-ui,sans-serif}
+  html,body{height:100%}
+  body{background:linear-gradient(150deg,#3A0CA3,#5C1EFA 48%,#7C3AED);display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+  body::before,body::after{content:'';position:absolute;border-radius:50%;filter:blur(80px);opacity:.45;z-index:0}
+  body::before{width:440px;height:440px;background:#C4A0FF;top:-140px;left:-100px;animation:f1 15s ease-in-out infinite}
+  body::after{width:380px;height:380px;background:#2A0A80;bottom:-140px;right:-100px;animation:f2 17s ease-in-out infinite}
+  @keyframes f1{50%{transform:translate(70px,50px)}}
+  @keyframes f2{50%{transform:translate(-55px,-45px)}}
+  svg{display:block}
+
+  .stage{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;padding:16px}
+  .phone{width:340px;height:690px;background:#0E0326;border-radius:44px;padding:11px;box-shadow:0 34px 90px rgba(15,0,50,.55), inset 0 0 0 2px rgba(255,255,255,.12)}
+  .screen{width:100%;height:100%;background:#F5F3FC;border-radius:34px;overflow:hidden;position:relative}
+
+  .appbar{position:absolute;top:0;left:0;right:0;height:54px;background:linear-gradient(135deg,#5C1EFA,#7C3AED);display:flex;align-items:center;gap:9px;padding:0 15px;z-index:20;color:#fff;transition:opacity .3s}
+  .applogo{width:28px;height:28px;border-radius:9px;background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:900}
+  .appname{font-size:13px;font-weight:800}.appname small{display:block;font-size:8.5px;font-weight:700;opacity:.8;letter-spacing:1px}
+  .appbar .sp{flex:1}
+
+  .viewport{position:absolute;top:54px;bottom:66px;left:0;right:0;overflow:hidden}
+  .track{display:flex;height:100%;transition:transform .5s cubic-bezier(.4,0,.2,1)}
+  .slide{min-width:100%;height:100%;overflow-y:auto;padding:14px 15px 10px}
+  .slide.full{padding:0;display:flex}
+
+  .foot{position:absolute;bottom:0;left:0;right:0;height:66px;background:#fff;border-top:1px solid #EEEAF8;display:flex;align-items:center;gap:10px;padding:0 14px;z-index:20}
+  .backb{width:38px;height:38px;border-radius:12px;border:1.5px solid #E6E0F5;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;transition:.2s}
+  .backb:hover{background:#F5F3FC}.backb.hide{opacity:0;pointer-events:none}
+  .dots{flex:1;height:5px;background:#E9E3F7;border-radius:3px;margin:0 8px;overflow:hidden}
+  .fill{display:block;height:100%;width:10%;background:linear-gradient(90deg,#5C1EFA,#7C3AED);border-radius:3px;transition:width .45s cubic-bezier(.4,0,.2,1)}
+  .nextb{background:linear-gradient(135deg,#5C1EFA,#7C3AED);color:#fff;font-size:13.5px;font-weight:800;padding:12px 20px;border-radius:13px;display:flex;align-items:center;gap:7px;cursor:pointer;box-shadow:0 8px 20px rgba(92,30,250,.32);white-space:nowrap;transition:.15s}
+  .nextb:active{transform:scale(.96)}
+  .nextb .ar{font-size:16px;line-height:1}
+
+  .rise{opacity:0;transform:translateY(14px)}
+  .slide.show .rise{animation:rise .55s cubic-bezier(.2,.7,.2,1) forwards}
+  .slide.show .rise:nth-child(2){animation-delay:.08s}
+  .slide.show .rise:nth-child(3){animation-delay:.16s}
+  .slide.show .rise:nth-child(4){animation-delay:.24s}
+  .slide.show .rise:nth-child(5){animation-delay:.32s}
+  @keyframes rise{to{opacity:1;transform:none}}
+
+  .kick{font-size:9.5px;font-weight:800;letter-spacing:.6px;color:#5C1EFA;text-transform:uppercase;margin:4px 3px 7px}
+  .card{background:#fff;border-radius:16px;padding:13px;box-shadow:0 3px 14px rgba(92,30,250,.06)}
+  .tip{text-align:center;font-size:11px;color:#8B82A7;margin-top:12px;line-height:1.45;padding:0 6px}
+
+  .photo{height:160px;border-radius:15px;background:radial-gradient(circle at 50% 42%, #F0C89B, #C6774A 78%);position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:inset 0 -44px 60px rgba(90,40,10,.3)}
+  .photo .food{font-size:82px;filter:drop-shadow(0 8px 14px rgba(0,0,0,.3))}
+  .photo .kcal{position:absolute;top:10px;right:10px;background:rgba(14,3,38,.62);color:#fff;font-size:11px;font-weight:800;padding:5px 10px;border-radius:11px}
+  .photo .aitag{position:absolute;top:10px;left:10px;background:rgba(255,255,255,.92);color:#5C1EFA;font-size:9.5px;font-weight:800;padding:4px 9px;border-radius:9px}
+  .mtitle{font-size:14.5px;font-weight:800;color:#1A1033;margin:11px 0 8px}
+  .pills{display:flex;flex-wrap:wrap;gap:6px}
+  .pill{font-size:10.5px;font-weight:800;padding:5px 9px;border-radius:9px}
+  .pP{background:#FCE7F3;color:#9D174D}.pC{background:#FEF3C7;color:#92400E}.pG{background:#EDE9FE;color:#5B21B6}.pF{background:#DCFCE7;color:#166534}
+  .inflam{display:inline-flex;align-items:center;gap:5px;background:#F0FDF4;color:#15803D;font-size:10.5px;font-weight:800;padding:5px 10px;border-radius:9px;margin-top:9px}
+
+  .hdr{background:linear-gradient(135deg,#5C1EFA,#7C3AED);border-radius:16px;padding:14px;color:#fff}
+  .hdr-row{display:flex;justify-content:space-between;align-items:center}
+  .brand{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:800}
+  .zi{font-size:11px;font-weight:800;opacity:.9}
+  .bar{height:8px;background:rgba(255,255,255,.25);border-radius:5px;margin:11px 0 7px;overflow:hidden}.bar>i{display:block;height:100%;background:#fff;width:14%;border-radius:5px}
+  .sub{font-size:11px;opacity:.92}
+  .act-t{font-size:14px;font-weight:900;color:#1A1033;margin-bottom:4px}
+  .act-b{font-size:11.5px;color:#4A3F66;line-height:1.45}
+
+  .todo{display:flex;align-items:center;gap:10px;padding:10px 3px;border-bottom:1px solid #F1EEFB}.todo:last-child{border-bottom:none}
+  .chk{width:21px;height:21px;border-radius:6px;border:2px solid #D9D0F5;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+  .chk.on{background:#5C1EFA;border-color:#5C1EFA}
+  .emo{font-size:16px;width:20px;text-align:center;flex-shrink:0}
+  .lb{font-size:12px;font-weight:700;color:#1A1033;flex:1}
+  .exp{background:#F5F3FC;border-radius:11px;padding:11px;margin-top:4px;font-size:11px;color:#4A3F66;line-height:1.5}
+  .band{display:flex;gap:8px;align-items:flex-start;border-radius:11px;padding:9px 11px;margin-top:9px;font-size:10.6px;line-height:1.4}
+  .bred{background:#FEF2F2;color:#991B1B}.bmov{background:#FDF4FF;color:#86198F;border:1px solid #F5D0FE}
+  .band .emo{font-size:14px;width:16px}
+
+  /* activation kit */
+  .kititem{display:flex;gap:10px;align-items:center;padding:9px 3px;border-bottom:1px solid #F1EEFB}.kititem:last-child{border-bottom:none}
+  .kititem .emo{font-size:19px}
+  .kitn{font-size:12.5px;font-weight:800;color:#14532D}.kitd{font-size:9.8px;color:#4A7C59;line-height:1.35;margin-top:1px}
+  .safe{background:#FFFBEB;border:1px solid #FDE68A;border-radius:11px;padding:10px 11px;margin-top:9px;font-size:10px;color:#78350F;line-height:1.4}
+
+  /* check-in */
+  .ci-t{font-size:18px;font-weight:900;color:#1A1033;text-align:center;margin-top:8px}
+  .ci-s{font-size:10.5px;color:#8B82A7;text-align:center;margin:4px 0 15px}
+  .chip{border:2px solid #ECE7FB;border-radius:12px;padding:12px;font-size:12.5px;font-weight:700;color:#4A3F66;text-align:center;margin-bottom:9px}
+  .chip.sel{border-color:#5C1EFA;background:#5C1EFA;color:#fff}
+  .fb{margin-top:8px;background:#F0FDF4;border-radius:13px;padding:12px;font-size:11.5px;color:#166534;font-weight:600;text-align:center;line-height:1.4}
+
+  /* verdict */
+  .vband{border-radius:14px;padding:14px;color:#fff;background:linear-gradient(135deg,#10B981,#059669);box-shadow:0 8px 22px rgba(16,185,129,.28)}
+  .vlabel{font-size:9px;font-weight:800;letter-spacing:.6px;opacity:.92;text-transform:uppercase}
+  .vtitle{font-size:16px;font-weight:900;margin-top:4px}.vmsg{font-size:11px;opacity:.95;line-height:1.4;margin-top:5px}
+  .vstats{display:flex;gap:8px;margin-top:11px}
+  .vstat{flex:1;background:#fff;border-radius:12px;padding:11px 6px;text-align:center;box-shadow:0 2px 10px rgba(92,30,250,.05)}
+  .vstat .n{font-size:18px;font-weight:900;color:#15803D}.vstat .l{font-size:8.5px;font-weight:700;color:#8B82A7;margin-top:2px}
+  .vadj{background:#F5F3FC;border-radius:12px;padding:11px 12px;margin-top:10px;font-size:10.6px;color:#4A3F66;line-height:1.45}
+
+  /* ring */
+  .ringwrap{display:flex;align-items:center;gap:14px}
+  svg.ring{width:112px;height:112px;transform:rotate(-90deg)}
+  svg.ring circle{fill:none;stroke-width:11;stroke-linecap:round}
+  .rbg{stroke:#FDE68A}.rfg{stroke:#F59E0B;stroke-dasharray:305;stroke-dashoffset:305}
+  .slide.show .rfg{animation:fill 1.5s cubic-bezier(.4,0,.2,1) .25s forwards}
+  @keyframes fill{to{stroke-dashoffset:134}}
+  .rnum{position:absolute;width:112px;text-align:center;top:36px}
+  .cele{margin-top:14px;background:linear-gradient(135deg,#5C1EFA,#9333EA);border-radius:15px;padding:15px;color:#fff;text-align:center}
+  .cele .e{font-size:30px}.cele .t{font-size:14px;font-weight:900;margin-top:4px}
+
+  .center{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:26px}
+  .bigicon{width:78px;height:78px;border-radius:23px;background:linear-gradient(135deg,#5C1EFA,#9333EA);display:flex;align-items:center;justify-content:center;margin-bottom:20px;box-shadow:0 14px 34px rgba(92,30,250,.4)}
+  .bigt{font-size:22px;font-weight:900;color:#1A1033;line-height:1.2}
+  .bigs{font-size:12.5px;color:#6B6386;margin-top:11px;line-height:1.5;max-width:255px}
+  .hint{display:inline-flex;align-items:center;gap:6px;margin-top:18px;font-size:11px;font-weight:800;color:#5C1EFA;background:#EDE9FE;padding:8px 14px;border-radius:20px}
+</style>
+</head>
+<body>
+  <div class="stage">
+    <div class="phone">
+      <div class="screen">
+        <div class="appbar" id="appbar">
+          <div class="applogo">P</div>
+          <div class="appname">Nutriție Hormonală<small>PCL · DIVIZIA NUTRIȚIE</small></div>
+          <div class="sp"></div>
+        </div>
+
+        <div class="viewport">
+          <div class="track" id="track">
+
+            <!-- 0 SPLASH -->
+            <div class="slide full">
+              <div class="center">
+                <div class="bigicon rise"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21c.5-4.5 2.5-8 7-10"/><path d="M9 18c6.2 0 10.5-3.3 11-12V4h-4.5C7 4 4 8 4 12.5 4 16 6 18 9 18Z"/></svg></div>
+                <div class="bigt rise">Balonarea, luată<br>în serios.</div>
+                <div class="bigs rise">În aplicație ai „Reset Digestiv 21", un program care te ghidează zi de zi spre o burtă mai liniștită. Uite cum arată.</div>
+                <div class="hint rise">👉 Apasă „Mai departe"</div>
+              </div>
+            </div>
+
+            <!-- 1 MEAL PHOTO -->
+            <div class="slide">
+              <div class="kick rise">Aplicația ta de nutriție</div>
+              <div class="card rise">
+                <div class="photo"><span class="food">🥗</span><span class="aitag">✨ foto AI</span><span class="kcal">420 kcal</span></div>
+                <div class="mtitle">Salată cu somon și avocado</div>
+                <div class="pills"><span class="pill pP">P: 34g</span><span class="pill pC">C: 18g</span><span class="pill pG">G: 24g</span><span class="pill pF">Fibre: 9g</span></div>
+                <div class="inflam">🔥 Inflamație: 2/10 · scăzută</div>
+              </div>
+              <div class="tip rise">Loghezi mesele dintr-o poză, aplicația calculează singură. Iar înăuntru pornești programul pentru balonare.</div>
+            </div>
+
+            <!-- 2 ACTIVATION -->
+            <div class="slide">
+              <div class="kick rise">Activezi „Reset Digestiv 21"</div>
+              <div class="card rise" style="background:linear-gradient(135deg,#5C1EFA,#7C3AED);color:#fff;box-shadow:0 8px 22px rgba(92,30,250,.28)">
+                <div style="font-size:14.5px;font-weight:900">Un program de 21 de zile</div>
+                <div style="font-size:11px;opacity:.92;margin-top:3px;line-height:1.4">Pentru balonare și tranzit leneș. Un pas simplu pe zi, ghidat.</div>
+              </div>
+              <div class="kick rise" style="margin-top:12px">Kitul tău de start</div>
+              <div class="card rise" style="padding:5px 13px">
+                <div class="kititem"><span class="emo">🥝</span><div><div class="kitn">Kiwi</div><div class="kitd">2 pe zi din săptămâna 2. Cele mai bune studii pe tranzit.</div></div></div>
+                <div class="kititem"><span class="emo">🌾</span><div><div class="kitn">In măcinat</div><div class="kitd">O lingură pe zi, cu apă alături.</div></div></div>
+                <div class="kititem"><span class="emo">🍇</span><div><div class="kitn">Prune uscate</div><div class="kitd">Efect blând și rapid.</div></div></div>
+                <div class="kititem"><span class="emo">🪑</span><div><div class="kitn">Un scăunel mic</div><div class="kitd">Sub picioare la toaletă. Poziția contează.</div></div></div>
+              </div>
+              <div class="safe rise">Programul e pentru obiceiuri, nu pentru diagnostic. Semnele de alarmă înseamnă o vizită la medic.</div>
+            </div>
+
+            <!-- 3 DAILY ACTION -->
+            <div class="slide">
+              <div class="hdr rise">
+                <div class="hdr-row"><div class="brand"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21c.5-4.5 2.5-8 7-10"/><path d="M9 18c6.2 0 10.5-3.3 11-12V4h-4.5C7 4 4 8 4 12.5 4 16 6 18 9 18Z"/></svg> RESET DIGESTIV 21</div><div class="zi">Ziua 3 / 21</div></div>
+                <div class="bar"><i></i></div>
+                <div class="sub">Ai pus bazele. Bara se umple pe zilele făcute, nu pe calendar.</div>
+              </div>
+              <div class="kick rise" style="margin-top:12px">Acțiunea de azi</div>
+              <div class="card rise"><div class="act-t">Poziția corectă</div><div class="act-b">Pune un scăunel mic sub picioare la toaletă, genunchii mai sus de șolduri. Relaxează mușchii și ușurează totul.</div></div>
+              <div class="tip rise">Un singur lucru pe zi. Simplu, clar, fără să te copleșească.</div>
+            </div>
+
+            <!-- 4 CA LA PROSTI -->
+            <div class="slide">
+              <div class="kick rise">Obiceiurile tale de azi</div>
+              <div class="card rise">
+                <div class="todo"><div class="chk on"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></div><span class="emo">💧</span><div class="lb">Apă pe parcursul zilei</div></div>
+                <div class="todo"><div class="chk on"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></div><span class="emo">🕐</span><div class="lb">Rutina de dimineață</div></div>
+                <div class="todo"><div class="chk"></div><span class="emo">🌱</span><div class="lb">In măcinat (o lingură)</div></div>
+              </div>
+              <div class="exp rise">Pune 1 lingură de in <b>măcinat</b> într-un iaurt sau ovăz, o dată pe zi. Bea un pahar de apă după.</div>
+              <div class="tip rise">Fiecare obicei se desface și îți arată exact cât, cum și cât la înmuiat. Ca la prosti.</div>
+            </div>
+
+            <!-- 5 ADAPTS -->
+            <div class="slide">
+              <div class="kick rise">Acțiunea de azi · se adaptează</div>
+              <div class="card rise"><div class="act-t">2 kiwi + ajutorul tău</div><div class="act-b">2 kiwi dimineața și, dacă vrei, psyllium sau prune.</div>
+                <div class="band bred"><span class="emo">💧</span> Ieri a fost o zi grea. Azi mergem mai blând: un pahar de apă în plus și prune înmuiate.</div>
+                <div class="band bmov"><span class="emo">🌙</span> Ești în faza luteală. Corpul încetinește natural, nu forțăm fibrele acum.</div>
+              </div>
+              <div class="tip rise">Se potrivește cu cum ți-a mers ieri și cu faza ciclului. Nu e o listă la fel pentru toată lumea.</div>
+            </div>
+
+            <!-- 6 CHECK-IN -->
+            <div class="slide">
+              <div class="kick rise" style="text-align:center">Check-in zilnic · seara</div>
+              <div class="rise"><div class="ci-t">Cum a fost azi?</div><div class="ci-s">Un minut pentru tine. Rămâne între tine și tine.</div></div>
+              <div class="rise">
+                <div class="chip sel">A mers ușor</div>
+                <div class="chip">A mers greu</div>
+                <div class="chip">Azi nu</div>
+              </div>
+              <div class="fb rise">A mers. Asta contează cel mai mult azi.</div>
+              <div class="tip rise">10 secunde seara. A doua zi, aplicația știe deja ce să îți propună.</div>
+            </div>
+
+            <!-- 7 VERDICT -->
+            <div class="slide">
+              <div class="kick rise">Duminică · verdictul săptămânii</div>
+              <div class="rise"><div class="vband">
+                <div class="vlabel">În îmbunătățire</div>
+                <div class="vtitle">Merge în direcția bună.</div>
+                <div class="vmsg">Frecvența a crescut și balonarea a scăzut față de cum ai început.</div>
+              </div></div>
+              <div class="vstats rise">
+                <div class="vstat"><div class="n">4→6</div><div class="l">zile bune</div></div>
+                <div class="vstat"><div class="n">↓</div><div class="l">balonare</div></div>
+                <div class="vstat"><div class="n">↓</div><div class="l">efort</div></div>
+              </div>
+              <div class="vadj rise">Săptămâna viitoare: nu schimbăm ce funcționează, continuă la fel. O singură ajustare, nu zece.</div>
+              <div class="tip rise">În fiecare duminică, un verdict clar comparat cu tine însăți. Fără grafice complicate.</div>
+            </div>
+
+            <!-- 8 PROGRESS -->
+            <div class="slide">
+              <div class="kick rise">Fibre & Intestin</div>
+              <div class="card rise">
+                <div class="ringwrap">
+                  <div style="position:relative;width:112px;height:112px">
+                    <svg class="ring" viewBox="0 0 112 112"><circle class="rbg" cx="56" cy="56" r="48.5"/><circle class="rfg" cx="56" cy="56" r="48.5"/></svg>
+                    <div class="rnum"><div style="font-size:25px;font-weight:900;color:#15803D">56</div><div style="font-size:8px;font-weight:800;color:#B45309">COMBUSTIBIL</div></div>
+                  </div>
+                  <div><div style="font-size:30px;font-weight:900;color:#1A1033">19<span style="font-size:14px;color:#8B82A7">/25g</span></div><div style="font-size:11px;color:#15803D;font-weight:700">Fibre azi</div><div style="font-size:9.5px;color:#8B82A7;margin-top:4px">Îți hrănești bacteriile bune, fără să calculezi nimic.</div></div>
+                </div>
+              </div>
+              <div class="cele rise"><div class="e">🌱</div><div class="t">Ai pus fundația.</div></div>
+              <div class="tip rise">Zi după zi, progresul se vede. O burtă mai liniștită, o dimineață mai ușoară.</div>
+            </div>
+
+            <!-- 9 CTA -->
+            <div class="slide full">
+              <div class="center">
+                <div class="bigicon rise" style="background:linear-gradient(135deg,#10B981,#5C1EFA)"><svg viewBox="0 0 24 24" width="38" height="38" fill="#fff"><path d="M12 2l1.9 5.6L19.5 9.5 13.9 11.4 12 17l-1.9-5.6L4.5 9.5l5.6-1.9L12 2Z"/><circle cx="18.5" cy="17.5" r="1.7"/><circle cx="5.5" cy="16" r="1.3"/></svg></div>
+                <div class="bigt rise">Nu mai bâjbâi<br>singură.</div>
+                <div class="bigs rise">Reset Digestiv 21 te ține de mână, zi cu zi, spre o burtă mai liniștită. Hai să-ți arăt cum ți se potrivește.</div>
+                <div class="hint rise">👇 Apasă butonul verde</div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="foot">
+          <div class="backb hide" id="back"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#8B82A7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></div>
+          <div class="dots"><span class="fill" id="fill"></span></div>
+          <div class="nextb" id="next"><span id="nextt">Mai departe</span> <span class="ar">→</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+  const slides=[...document.querySelectorAll('.slide')];
+  const track=document.getElementById('track');
+  const fill=document.getElementById('fill');
+  const back=document.getElementById('back');
+  const next=document.getElementById('next');
+  const nextt=document.getElementById('nextt');
+  const appbar=document.getElementById('appbar');
+  let cur=0;
+  const last=slides.length-1;
+  function render(){
+    track.style.transform=`translateX(-${cur*100}%)`;
+    slides.forEach((s,i)=>s.classList.toggle('show',i===cur));
+    fill.style.width=((cur+1)/slides.length*100)+'%';
+    back.classList.toggle('hide',cur===0);
+    appbar.style.opacity=(cur===0||cur===last)?'0':'1';
+    if(cur===last){nextt.textContent='Hai să-ți arăt';next.style.background='linear-gradient(135deg,#10B981,#22C55E)';next.style.boxShadow='0 8px 20px rgba(16,185,129,.42)'}
+    else{nextt.textContent='Mai departe';next.style.background='';next.style.boxShadow=''}
+  }
+  next.onclick=()=>{ cur=cur<last?cur+1:0; render(); };
+  back.onclick=()=>{ if(cur>0){cur--;render()} };
+  document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')next.click();if(e.key==='ArrowLeft')back.click()});
+  render();
+</script>
+</body>
+</html>
