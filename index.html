@@ -293,7 +293,8 @@
     if(cur===last){nextt.textContent='Hai să-ți arăt';next.style.background='linear-gradient(135deg,#10B981,#22C55E)';next.style.boxShadow='0 8px 20px rgba(16,185,129,.42)'}
     else{nextt.textContent='Mai departe';next.style.background='';next.style.boxShadow=''}
   }
-  next.onclick=()=>{ cur=cur<last?cur+1:0; render(); };
+  const SITE="https://nutritiehormonala.com/subscribe";
+  next.onclick=()=>{ if(cur===last){ window.location.href=SITE; } else { cur++; render(); } };
   back.onclick=()=>{ if(cur>0){cur--;render()} };
   document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')next.click();if(e.key==='ArrowLeft')back.click()});
   render();
